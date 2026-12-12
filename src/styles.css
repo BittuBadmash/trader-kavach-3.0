@@ -154,3 +154,27 @@ td:nth-child(3) { color:#22c55e; }
   .user-chip { display:none; }
 }
 .payment-phone-label { display:grid; gap:7px; color:#94a3b8; font-size:11px; font-weight:700; text-align:left; margin:14px 0; }
+
+
+/* TraderKavach premium trading workspace theme */
+:root { color-scheme: dark; --tk-accent:#22c55e; --tk-accent-soft:#4ade80; }
+html, body, #root { background:#050b07; }
+body { background:#050b07; color:#edf6ef; }
+.app-shell { background:#050b07; }
+.navbar {
+  height:64px; padding:0 24px;
+  background:rgba(5,11,7,.96);
+  border-bottom:1px solid rgba(74,222,128,.14);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+.brand-button strong { color:#f0fdf4; font-size:14px; letter-spacing:.02em; }
+.brand-button small { color:#7f9485; }
+.brand-mark,.boot-logo { background:#16a34a; color:#f0fdf4; }
+.btn-primary { background:#16a34a; border-color:#16a34a; color:#fff; }
+.btn-primary:hover { background:#15803d; border-color:#15803d; }
+.btn { border-radius:8px; }
+.global-error { background:#321717; color:#fecaca; border-bottom:1px solid rgba(248,113,113,.2); }
+@media(max-width:600px) {
+  .navbar { height:58px; padding:0 14px; }
+  .brand-logo-image { width:34px; height:34px; }
+}
