@@ -43,10 +43,10 @@ export default function Login({ onBack, onAuthSuccess }) {
       let isNewSignup = false;
       if (mode === 'signup') {
         if (!name.trim()) throw new Error('Name is required for sign up.');
-        if (phone.replace(/\\D/g, '').length !== 10) throw new Error('Enter a valid 10-digit mobile number.');
+        if (phone.replace(/\D/g, '').length !== 10) throw new Error('Enter a valid 10-digit mobile number.');
         credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
         await updateProfile(credential.user, { displayName: name.trim() });
-        await syncUser(credential.user, { name: name.trim(), phoneNumber: phone.replace(/\\D/g, '') }, true);
+        await syncUser(credential.user, { name: name.trim(), phoneNumber: phone.replace(/\D/g, '') }, true);
         sessionStorage.setItem('trader_kavach_new_signup', '1');
         isNewSignup = true;
       } else {
@@ -126,7 +126,7 @@ export default function Login({ onBack, onAuthSuccess }) {
           <form onSubmit={submit} className="auth-form auth-form-glass">
             {mode === 'signup' && <>
               <label>Full name<input value={name} onChange={e => setName(e.target.value)} placeholder="Enter your full name" autoComplete="name" required /></label>
-              <label>Mobile number<input type="tel" inputMode="numeric" maxLength="10" value={phone} onChange={e => setPhone(e.target.value.replace(/\\D/g, '').slice(0, 10))} placeholder="10-digit mobile number" autoComplete="tel" required /></label>
+              <label>Mobile number<input type="tel" inputMode="numeric" maxLength="10" value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10-digit mobile number" autoComplete="tel" required /></label>
             </>}
             <label>Email address<input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" autoComplete="email" required /></label>
             <label>Password
