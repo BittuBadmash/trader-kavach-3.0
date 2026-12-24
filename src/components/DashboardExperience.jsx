@@ -53,8 +53,8 @@ function makePlan(mission, profile, system, date) {
     targetPips: num(system.targetPips),
     dailyLossLimit: num(mission.dailyLossLimit),
     riskPerTrade: num(system.riskPerTrade || mission.riskPerTrade),
-    maxTrades: num(system.maxTrades || profile.maxTradesPerDay),
-    maxConsecutiveLosses: num(system.maxConsecutiveLosses || profile.maxConsecutiveLosses),
+    maxTrades: num(system.maxTrades ?? profile.maxTradesPerDay),
+    maxConsecutiveLosses: num(system.maxConsecutiveLosses ?? profile.maxConsecutiveLosses),
     rr: profile.rules?.rr || '1:2',
     dailyCapitalObjective,
     remainingDays
@@ -84,7 +84,15 @@ export default function DashboardExperience({ user, isPremium, onPremiumActivate
   useEffect(() => {
     const m = readJson(MISSION_KEY, {});
     const p = readJson(PROFILE_KEY, {});
-    const s = { ...defaults, ...readJson(SYSTEM_KEY, {}) };
+    const savedSystem = readJson(SYSTEM_KEY, {});
+    const s = {
+      ...defaults,
+      ...savedSystem,
+      session: savedSystem.session ?? p.session ?? defaults.session,
+      maxTrades: savedSystem.maxTrades ?? p.maxTradesPerDay ?? defaults.maxTrades,
+      maxConsecutiveLosses: savedSystem.maxConsecutiveLosses ?? p.maxConsecutiveLosses ?? defaults.maxConsecutiveLosses,
+      riskPerTrade: savedSystem.riskPerTrade ?? m.riskPerTrade ?? defaults.riskPerTrade
+    };
     const j = readJson(JOURNAL_KEY, []);
     const r = readJson(ROUTINE_KEY, null);
     setMission(m);
