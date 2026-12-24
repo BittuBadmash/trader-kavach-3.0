@@ -240,3 +240,91 @@ td:nth-child(3) { color:#22c55e; }
   .auth-form-heading h2 { font-size:25px; }
   .auth-back { left:18px; }
 }
+
+
+/* Trader Kavach login: match the electric-blue landing-page identity */
+.auth-page-glass {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(22,139,255,.24), transparent 32%),
+    radial-gradient(ellipse at 8% 88%, rgba(37,139,255,.19), transparent 35%),
+    #070b14;
+}
+.auth-page-glass::before,
+.auth-page-glass::after {
+  border-color:rgba(37,139,255,.34);
+  filter:drop-shadow(0 0 22px rgba(22,139,255,.30));
+}
+.auth-page-glass::before {
+  box-shadow:0 0 0 7px rgba(37,139,255,.045),0 0 0 15px rgba(37,139,255,.035),0 0 0 23px rgba(37,139,255,.028),0 0 0 31px rgba(37,139,255,.02);
+}
+.auth-page-glass::after {
+  box-shadow:0 0 0 8px rgba(37,139,255,.045),0 0 0 17px rgba(37,139,255,.035),0 0 0 26px rgba(37,139,255,.025);
+}
+.auth-glass-card {
+  border-color:rgba(117,177,255,.22);
+  background:rgba(12,23,40,.70);
+  box-shadow:0 35px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(191,220,255,.10),0 0 55px rgba(22,139,255,.07);
+}
+.auth-showcase {
+  border-right-color:rgba(117,177,255,.20);
+  background:linear-gradient(145deg,rgba(37,139,255,.075),rgba(9,22,43,.16));
+}
+.auth-brand-symbol {
+  background:linear-gradient(135deg,#258bff,#1765ed);
+  box-shadow:0 8px 28px rgba(37,139,255,.32);
+}
+.auth-brand-lockup b,.auth-mobile-brand b,.auth-kicker {
+  color:#63b7ff;
+}
+.auth-showcase-copy h1 span {
+  color:#36a3ff;
+}
+.auth-showcase-copy p {
+  color:#bdcbe0;
+}
+.auth-feature-icon {
+  border-color:rgba(99,183,255,.32);
+  color:#8bcaff;
+  background:rgba(37,139,255,.12);
+}
+.auth-feature-list small { color:#9cabc0; }
+.auth-form-panel { background:rgba(5,12,23,.28); }
+.auth-form-heading p { color:#b1bfd2; }
+.auth-tabs-glass {
+  border-color:rgba(117,177,255,.16);
+  background:rgba(3,10,20,.42);
+}
+.auth-tabs-glass button.active {
+  background:rgba(37,139,255,.20);
+  box-shadow:inset 0 0 0 1px rgba(99,183,255,.35);
+}
+.auth-form-glass label { color:#e4efff; }
+.auth-form-glass input {
+  border-color:rgba(117,177,255,.19);
+  background:rgba(10,25,45,.72);
+}
+.auth-form-glass input::placeholder { color:#8294ad; }
+.auth-form-glass input:focus {
+  border-color:rgba(99,183,255,.85);
+  background:rgba(15,37,65,.88);
+  box-shadow:0 0 0 3px rgba(37,139,255,.16);
+}
+.auth-show-password { color:#63b7ff; }
+.auth-submit {
+  border-color:rgba(99,183,255,.48);
+  background:linear-gradient(110deg,#258bff,#1765ed);
+  box-shadow:0 10px 28px rgba(22,107,230,.28);
+}
+.auth-divider { color:#91a3ba; }
+.auth-google {
+  border-color:rgba(117,177,255,.22);
+  background:rgba(15,31,52,.58);
+  color:#edf5ff;
+}
+.auth-google:hover {
+  background:rgba(37,139,255,.12);
+  border-color:rgba(99,183,255,.42);
+}
+.auth-terms { color:#91a0b4; }
+.auth-back { color:#a9bad0; }
+.auth-back:hover { color:#fff; }
