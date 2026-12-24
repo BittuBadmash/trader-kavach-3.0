@@ -219,7 +219,8 @@ export default function DashboardExperience({ user, isPremium, onPremiumActivate
     ['classic', '↗', 'More Tools']
   ];
 
-  if (!isPremium) return <DashboardHybrid user={user} isPremium={isPremium} onPremiumActivated={onPremiumActivated} />;
+  // Keep the new command center as the default workspace for every signed-in user.
+  // Subscription and Cashfree flows remain unchanged; payment actions stay in More Tools.
 
   if (active === 'classic') {
     return <div className="tkx-classic"><button className="tkx-back" onClick={() => setActive('overview')}>← Back to Command Center</button><DashboardHybrid user={user} isPremium={isPremium} onPremiumActivated={onPremiumActivated} /></div>;
